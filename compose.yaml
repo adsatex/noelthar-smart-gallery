@@ -1,0 +1,35 @@
+services:
+  gallery:
+    build: .
+    image: noelthar-gallery:1.1
+    restart: unless-stopped
+    user: "${APP_UID}:${APP_GID}"
+    ports:
+      - "${LAN_IP}:${PORT}:8787"
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      RCLONE_CONFIG: /config/rclone/rclone.conf
+      MODELS_DIR: /models
+      PORT: 8787
+      PUBLIC_URL: ${PUBLIC_URL}
+      AUTH_CONFIG: /secrets/delivery.json
+    volumes:
+      - ./data:/data
+      - ./rclone:/config/rclone
+      - ./models:/models:ro
+      - ./secrets:/secrets:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2500m
+    cpus: 2.5
+    pids_limit: 140
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

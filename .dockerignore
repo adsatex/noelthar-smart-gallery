@@ -1,0 +1,11 @@
+.env
+rclone
+data
+models
+.git
+__pycache__
+tests
+README.md
+install.sh
+
+secrets

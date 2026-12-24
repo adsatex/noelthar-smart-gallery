@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+secrets/
+rclone/
+data/
+models/
+*.sqlite3*
+*.db
+*.onnx
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
